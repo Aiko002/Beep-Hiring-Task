@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8eb2ff">
+  <title>JobFeed — every fresher job, one feed</title>
+  <meta name="description" content="Fresher jobs that accept 0–1 years of experience. Duplicates removed, newest first. Filter by city and search by role.">
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body class="at-top">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wordmark" viewBox="4 -145 1096.6 148">
+      <text x="0" y="0" fill="currentColor" style="font: 900 200px Archivo, 'Helvetica Neue', Arial, sans-serif; font-stretch: 125%">JobFeed</text>
+    </symbol>
+    <symbol id="cursor-arrow" viewBox="0 0 20 24">
+      <path d="M2.5 1.8v17.4l4.6-4.2 3.1 7 3.3-1.4-3-6.9h6.4z" fill="var(--c)" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="cursor-hand" viewBox="0 0 24 24">
+      <path d="M7.2 12.6V8.9a1.6 1.6 0 0 1 3.2 0v2.3V7.6a1.6 1.6 0 0 1 3.2 0v3.6V8.4a1.6 1.6 0 0 1 3.2 0v3.1-1.8a1.6 1.6 0 0 1 3.2 0v4.9a6.6 6.6 0 0 1-6.6 6.6h-1.3a6.6 6.6 0 0 1-5.4-2.8l-2.6-3.8a1.6 1.6 0 0 1 2.6-1.9z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#feed">Skip to the job feed</a>
+
+  <!-- Header: on phones a blue box that folds into a bar; on desktop a bar that drops in after the intro -->
+  <header class="bar" id="bar">
+    <div class="bar-row">
+      <a class="bar-logo" href="#top" aria-label="JobFeed, back to top"><svg class="mark" aria-hidden="true"><use href="#wordmark"/></svg></a>
+      <button class="pill pill-menu" type="button" aria-expanded="false" aria-controls="menu">Menu <span class="burger" aria-hidden="true"></span></button>
+      <a class="pill" href="#feed">Jobs <span class="dot" aria-hidden="true"></span></a>
+    </div>
+    <div class="bar-expand">
+      <div class="bar-expand-inner">
+        <div class="bar-meta">
+          <span>©2026</span>
+          <span>From campus<br>to first job.</span>
+        </div>
+        <a class="bar-mark" href="#top" aria-label="JobFeed, back to top"><svg class="mark" aria-hidden="true"><use href="#wordmark"/></svg></a>
+      </div>
+    </div>
+    <nav class="menu" id="menu" aria-label="Sections" hidden>
+      <a href="#top">Live room</a>
+      <a href="#about">Why JobFeed</a>
+      <a href="#feed">Fresher feed</a>
+      <a href="#feed" data-focus-search>Search roles</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 1. Landing: a live room of job cards, music and named cursors -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="intro">
+        <svg class="mark intro-mark" role="img" aria-label="JobFeed"><use href="#wordmark"/></svg>
+        <div class="intro-nav">
+          <span data-reveal>©2026</span>
+          <nav class="intro-links" aria-label="Sections">
+            <a href="#feed" data-reveal>Feed</a>
+            <a href="#about" data-reveal>About</a>
+            <a href="#feed" data-focus-search data-reveal>Search</a>
+          </nav>
+          <span class="intro-tag" data-reveal>From campus<br>to first job.</span>
+          <a class="pill pill-outline" href="#feed">Browse jobs <span class="dot" aria-hidden="true"></span></a>
+        </div>
+      </div>
+
+      <div class="scene" id="scene">
+        <div class="scene-pin" id="scene-pin">
+          <div class="scene-captions">
+            <p data-reveal>Live room by JobFeed</p>
+            <p data-reveal>Your first job<br>lives here.</p>
+          </div>
+          <h1 class="giant" id="hero-title">
+            <span class="giant-1">Fresher</span>
+            <span class="giant-2">(Feed)</span>
+          </h1>
+
+          <div class="stage" id="stage">
+            <div class="stage-fit" id="stage-fit">
+              <div class="cluster" id="cluster">
+                <div class="card card-player" data-card="A">
+                  <div class="player">
+                    <button class="play" type="button" data-track="voice" aria-label="Play: HR voice note"></button>
+                    <span class="track"><span class="fill"></span><span class="knob"></span></span>
+                  </div>
+                  <p class="card-title">HR voice note</p>
+                  <p class="card-sub" data-time>0:18</p>
+                </div>
+
+                <div class="card card-image" data-card="B">
+                  <button class="art" type="button" data-job-slot="0" aria-label="See this job in the feed"><span class="art-mono"></span></button>
+                  <p class="card-row"><span data-f="title">Data Analyst</span><span data-f="city">Pune · 30 Nov</span></p>
+                </div>
+
+                <div class="card card-player" data-card="C">
+                  <div class="player">
+                    <button class="play" type="button" data-track="warmup" aria-label="Play: Interview prep v2"></button>
+                    <span class="track"><span class="fill"></span><span class="knob"></span></span>
+                  </div>
+                  <p class="card-title">Interview prep v2</p>
+                  <p class="card-sub" data-time>0:24</p>
+                </div>
+
+                <div class="card card-player" data-card="D">
+                  <div class="player">
+                    <button class="play" type="button" data-track="offer" aria-label="Play: Offer day v3"></button>
+                    <span class="track"><span class="fill"></span><span class="knob"></span></span>
+                  </div>
+                  <p class="card-title">Offer day v3</p>
+                  <p class="card-sub" data-time>0:16</p>
+                </div>
+
+                <div class="card card-note" data-card="E">
+                  <p class="card-kicker">Note from @priya</p>
+                  <p class="card-text" data-f="note">Applied for the analyst role, interview on Friday…</p>
+                  <button class="plus" type="button" data-job-slot="2" aria-label="See this job in the feed"></button>
+                </div>
+
+                <div class="card card-image" data-card="F">
+                  <button class="art" type="button" data-job-slot="1" aria-label="See this job in the feed"><span class="art-mono"></span></button>
+                  <p class="card-row"><span data-f="title">Frontend Developer</span><span data-f="city">Hyderabad · 29 Nov</span></p>
+                </div>
+
+                <div class="card card-note" data-card="G">
+                  <p class="card-kicker">Hiring now</p>
+                  <p class="card-text" data-f="pitch">Hiring now, no experience needed…</p>
+                  <button class="plus" type="button" data-job-slot="3" aria-label="See this job in the feed"></button>
+                </div>
+
+                <div class="cursor" data-cursor="priya" style="--c:#b4b4b2" aria-hidden="true">
+                  <svg class="cursor-arrow"><use href="#cursor-arrow"/></svg>
+                  <svg class="cursor-hand"><use href="#cursor-hand"/></svg>
+                  <span class="cursor-tag">Priya</span>
+                </div>
+                <div class="cursor" data-cursor="arjun" style="--c:#8eb2ff" aria-hidden="true">
+                  <svg class="cursor-arrow"><use href="#cursor-arrow"/></svg>
+                  <svg class="cursor-hand"><use href="#cursor-hand"/></svg>
+                  <span class="cursor-tag">Arjun</span>
+                </div>
+                <div class="cursor" data-cursor="meera" style="--c:#dbed64" aria-hidden="true">
+                  <svg class="cursor-arrow"><use href="#cursor-arrow"/></svg>
+                  <svg class="cursor-hand"><use href="#cursor-hand"/></svg>
+                  <span class="cursor-tag">Meera</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a class="phone" href="#feed" id="phone">
+            <span class="phone-inner" id="phone-inner">
+              <span class="phone-l"><span>From campus</span><span>to first job.</span></span>
+              <span class="phone-r">One feed to find, filter and land your first role.</span>
+              <span class="phone-arrow" aria-hidden="true">↓</span>
+              <svg class="mark phone-mark" aria-hidden="true"><use href="#wordmark"/></svg>
+            </span>
+          </a>
+
+          <p class="scroll-hint" aria-hidden="true">Scroll <span class="arrow">↓</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Tagline -->
+    <section class="panel panel-dark tagline" id="about" aria-labelledby="tagline-title">
+      <div class="tagline-top">
+        <p class="tagline-small" data-reveal>From campus<br>to first job.</p>
+        <div class="tagline-cols">
+          <p data-reveal>Job boards are built for people who already have jobs. Posts that would take a fresher say “0–2 yrs” and get filtered out, the same role shows up three times, and every city is spelled five ways.</p>
+          <p data-reveal>So we built one feed for freshers. Every post that accepts 0 or 1 years of experience, cleaned up, without duplicates and newest first. Search a role, pick a city, apply before everyone else.</p>
+        </div>
+      </div>
+      <h2 class="sr-only" id="tagline-title">Every fresher job. One feed.</h2>
+      <div class="tag-pin" id="tag-pin">
+        <div class="tag-sticky">
+          <p class="split" aria-hidden="true">
+            <span class="split-line split-l"><span>Every fresher job.</span></span>
+            <span class="split-line split-r"><span>One feed.</span></span>
+          </p>
+          <div class="stat" id="stat">
+            <span class="stat-top"><span>Live feed</span><span class="stat-dot" aria-hidden="true"></span></span>
+            <span class="stat-num" id="stat-num">0</span>
+            <span class="stat-label">fresher jobs right now</span>
+            <span class="stat-bottom"><span id="stat-cities">— cities</span><span id="stat-date">—</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. The fresher feed -->
+    <section class="panel feed" id="feed" aria-labelledby="feed-title">
+      <div class="feed-head">
+        <p class="feed-kicker"><span>01</span><span>The fresher feed</span></p>
+        <h2 class="feed-title" id="feed-title">Find yours.</h2>
+        <p class="feed-intro">Every post that accepts 0–1 years of experience. Duplicates removed, newest first.</p>
+      </div>
+
+      <div class="controls-sentinel" id="controls-sentinel" aria-hidden="true"></div>
+      <div class="controls" id="controls">
+        <div class="search">
+          <label class="sr-only" for="q">Search roles</label>
+          <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Search roles, e.g. analyst" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <button class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Filter by city"></div>
+      </div>
+
+      <div class="results-bar">
+        <p class="results-meta" id="meta" aria-live="polite">Loading jobs…</p>
+        <button class="link-btn" type="button" id="reset" hidden>Clear filters</button>
+      </div>
+
+      <ol class="jobs" id="jobs"></ol>
+      <div class="empty" id="empty" hidden>
+        <p>No fresher jobs match that.</p>
+        <button class="pill pill-outline" type="button" data-reset>Show all jobs <span class="dot" aria-hidden="true"></span></button>
+      </div>
+      <button class="pill pill-outline more" type="button" id="more" hidden>Show more <span class="dot" aria-hidden="true"></span></button>
+    </section>
+  </main>
+
+  <footer class="panel panel-dark footer">
+    <div class="footer-row">
+      <span>©2026 JobFeed</span>
+      <a href="#top">Back to top ↑</a>
+      <span>Data: data/jobs.json · API: GET /jobs?city=Pune&amp;q=analyst</span>
+    </div>
+    <svg class="mark footer-mark" role="img" aria-label="JobFeed"><use href="#wordmark"/></svg>
+  </footer>
+</body>
+</html>
