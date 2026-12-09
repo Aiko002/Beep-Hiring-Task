@@ -3,7 +3,7 @@
 A small Python job feed. `jobfeed/feed.py` cleans `data/jobs.json` (325 fictional posts) into a fresher-only feed.
 Run the tests: `pip install pytest && pytest -q`. Three tests fail today. See `ISSUE.md`.
 
-**ALL CHNAGES MADE ARE MENTIONED IN Notes.md FILE.**
+# ALL CHANGES MADE ARE MENTIONED IN Notes.md FILE.
 
 # Changes
 1. Fixed code so tests run

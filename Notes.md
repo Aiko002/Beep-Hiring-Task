@@ -14,7 +14,7 @@ The three fails were because of these bugs:
 **Fix** - Company and title are compared ignoring case and extra spaces. City goes through normalize_city first, so "bangalore" and "Bengaluru" count as the same city. Added one small helper, _key(), for the case/spacing step.
 
 # Backend Task 
-add search(jobs, city=None, role_contains=None, fresher_only=True) to jobfeed/feed.py and serve it as GET /jobs?city=Pune&q=analyst (any framework). 
+Added search(jobs, city=None, role_contains=None, fresher_only=True) to jobfeed/feed.py and serve it as GET /jobs?city=Pune&q=analyst. 
 **What I changed/added** 
 I added search to jobfeed/feed.py and served it from a new file, jobfeed/server.py. 
 
